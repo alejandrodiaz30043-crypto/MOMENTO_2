@@ -1,13 +1,48 @@
 def registrar_gasto(gastos):
-    pass
+    print("\n--- REGISTRAR GASTO ---")
+    
+    placa = input("Ingrese la placa del vehiculo: ").strip().upper()
+    concepto = input("Ingrese el concepto del gasto: ").strip()
+
+    try:
+        valor = float(input("Ingrese el valor del gasto: "))
+    except ValueError:
+        print("Error: Debe ingresar un numero valido.")
+        return
+
+    gasto = {
+        "placa": placa,
+        "concepto": concepto,
+        "valor": valor
+    }
+
+    gastos.append(gasto)
+
+    print("Gasto registrado correctamente.")
 
 
 def mostrar_total_gastos(gastos):
-    pass
+    total = sum(gasto["valor"] for gasto in gastos)
+    print(f"\nTotal gastado: ${total:.2f}")
 
 
 def buscar_gasto_por_placa(gastos):
-    pass
+    placa = input("Ingrese la placa del vehiculo: ").strip().upper()
+
+    gastos_encontrados = []
+
+    for gasto in gastos:
+        if gasto["placa"] == placa:
+            gastos_encontrados.append(gasto)
+
+    if gastos_encontrados:
+        print(f"\nGastos encontrados para la placa {placa}:")
+
+        for gasto in gastos_encontrados:
+            print(f"- {gasto['concepto']}: ${gasto['valor']:.2f}")
+
+    else:
+        print("No se encontraron gastos para esa placa.")
 
 
 def mostrar_menu():
@@ -22,23 +57,28 @@ def mostrar_menu():
 
 
 def main():
-    gastos = [] 
-    
+    gastos = []
+
     while True:
         mostrar_menu()
+
         opcion = input("Seleccione una opcion: ").strip()
 
         if opcion == "1":
             registrar_gasto(gastos)
+
         elif opcion == "2":
             mostrar_total_gastos(gastos)
+
         elif opcion == "3":
             buscar_gasto_por_placa(gastos)
+
         elif opcion == "4":
             print("Cerrando el sistema... ¡Buen viaje!")
             break
+
         else:
-            print("Opcion no valida, por favor elija entre 1 y 4.")
+            print("Opcion no valida.")
 
 
 if __name__ == "__main__":
